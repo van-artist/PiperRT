@@ -8,7 +8,11 @@ int main()
 }
 
 #else
+#if defined(PIPER_USE_MKL)
+#include <mkl.h>
+#else
 #include <cblas.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

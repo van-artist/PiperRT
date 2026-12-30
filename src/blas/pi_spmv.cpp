@@ -94,9 +94,9 @@ piState piSpMV(const pi_csr *__restrict A, double *__restrict x, double *__restr
             acc = 0;
         }
     }
-    // 若没切够，至少保证切点递增
+    // 若没切够，允许空分区，切点不得超过总行数
     while (cur < thread_num)
-        cuts[cur] = cuts[cur - 1] + 1, ++cur;
+        cuts[cur] = std::min(n_rows, cuts[cur - 1] + 1), ++cur;
     cuts[thread_num] = n_rows;
 
     // 创建线程，准备参数
