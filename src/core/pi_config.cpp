@@ -39,6 +39,7 @@ void config_init()
 
 const pi_config *config()
 {
+    config_init();
     return &g_cfg;
 }
 
